@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G131: Publish and the pull request check pass the published index as `--previous`, so a release that the index lists is carried and not downloaded again; `make build PREVIOUS=` runs a first build.
 - G159: The registry lists core 0.0.60 and clubhouse 0.0.32.
 - G158: The registry lists core 0.0.58 and 0.0.59, agents 0.0.10 and 0.0.11, and clubhouse 0.0.29 to 0.0.31.
 - G157: The registry lists core 0.0.57.

@@ -42,3 +42,23 @@ test("make check-environment runs the published window-check run on the index th
   assert.doesNotMatch(recipe("check-environment"), /soksak-test-app/, "the bin of @soksak/window-check is sok-test-app");
   assert.doesNotMatch(recipe("test"), /environment|sok-test-app/);
 });
+
+// A publish builds the index with the published index as --previous, so a release that the published index lists is
+// carried and not downloaded again (G131). PREVIOUS= (empty) runs a first build, which reads every release.
+function buildRecipe(previous) {
+  const env = { ...process.env };
+  delete env.MAKEFLAGS;
+  const args = ["-n", "--no-print-directory", "build"];
+  if (previous !== undefined) args.push(`PREVIOUS=${previous}`);
+  const result = spawnSync("make", args, { cwd: root, encoding: "utf8", env });
+  assert.equal(result.status, 0, `make -n build failed: ${result.stderr}`);
+  return result.stdout.trim();
+}
+
+test("make build passes the published index as --previous by default", () => {
+  assert.equal(buildRecipe(), "sok registry build . --previous https://soksak-app.github.io/registry/index.json");
+});
+
+test("make build with an empty PREVIOUS runs a first build without --previous", () => {
+  assert.equal(buildRecipe(""), "sok registry build .");
+});

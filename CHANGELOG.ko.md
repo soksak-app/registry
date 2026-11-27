@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G131: publish와 pull request 검사가 게시된 index를 `--previous`로 넘긴다. 그래서 index에 나열된 release는 다시 내려받지 않고 이어 쓴다. `make build PREVIOUS=`는 첫 build를 실행한다.
 - G159: registry가 core 0.0.60과 clubhouse 0.0.32를 나열한다.
 - G158: registry가 core 0.0.58과 0.0.59, agents 0.0.10과 0.0.11, clubhouse 0.0.29부터 0.0.31까지를 나열한다.
 - G157: registry가 core 0.0.57을 나열한다.

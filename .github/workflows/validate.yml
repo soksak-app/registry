@@ -49,5 +49,5 @@ jobs:
           for path in plugins sidecars packs revoked.json core.json; do
             if [ -e "head/$path" ]; then cp -R "head/$path" "$registry/"; fi
           done
-          "$RUNNER_TEMP/sok" registry build "$registry"
+          "$RUNNER_TEMP/sok" registry build "$registry" --previous https://soksak-app.github.io/registry/index.json
           node base/scripts/check-listed-cores.mjs --index "$registry/index.json" --releases https://github.com/soksak-app/core/releases/download

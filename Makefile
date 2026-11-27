@@ -2,10 +2,13 @@
 .PHONY: build test check-development-manifest check-push install-hooks check-environment
 
 SOK ?= sok
+# The published index that the build carries releases from (docs/spec/registry.md#build). PREVIOUS= runs a first build that reads every release.
+PREVIOUS ?= https://soksak-app.github.io/registry/index.json
 
-# commit 한 항목 파일로 index.json 을 만든다. 모든 release 를 받아 sha256 과 내용을 확인한다.
+# Builds index.json from the committed entry files. A release that the PREVIOUS index lists is carried with its recorded sha256;
+# every other release is read and its sha256 and content are checked.
 build:
-	$(SOK) registry build .
+	$(SOK) registry build . $(if $(PREVIOUS),--previous $(PREVIOUS))
 
 # Checks releases against the development SDK pinned in package.json. This is
 # separate from the public registry build and publication checks.
