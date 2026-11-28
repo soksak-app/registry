@@ -6,6 +6,14 @@ name: publish
 on:
   push:
     branches: [main]
+  # The first build of an index format reads every release, because the published index of the previous format is refused as
+  # --previous. A run with first_build set builds without --previous; a run without it builds with --previous (no fallback).
+  workflow_dispatch:
+    inputs:
+      first_build:
+        description: "Build without --previous, for the first build of a registry index format"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,6 +23,7 @@ permissions:
 env:
   # The sok of this core release builds the index; its installer reads the release form that the registry lists.
   CORE_RELEASE: v0.0.47
+  FIRST_BUILD: ${{ inputs.first_build }}
 
 jobs:
   publish:
@@ -40,7 +49,11 @@ jobs:
         run: node registry/scripts/validate.mjs --check-core registry/core.json
       - name: Build the index
         run: |
-          make -C registry build SOK="$RUNNER_TEMP/sok"
+          if [ "$FIRST_BUILD" = "true" ]; then
+            make -C registry build SOK="$RUNNER_TEMP/sok" PREVIOUS=
+          else
+            make -C registry build SOK="$RUNNER_TEMP/sok"
+          fi
           mkdir site
           cp registry/index.json site/index.json
       - name: Check the listed core versions
