@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G169: The registry lists core 0.0.65, and the workflows use core v0.0.65.
 - G168: The workflows run no install check; the check of G167 contradicted the registry contract of core.
 - G167: Publish and the pull request check install each offered plugin with the sok of the core release.
 - G166: The registry lists core 0.0.64, terminal 0.0.62 and clubhouse 0.0.34, withdraws terminal 0.0.61 and clubhouse 0.0.33, and the workflows use core v0.0.64.

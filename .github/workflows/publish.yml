@@ -22,7 +22,7 @@ permissions:
 
 env:
   # The sok of this core release builds the index; its installer reads the release form that the registry lists.
-  CORE_RELEASE: v0.0.64
+  CORE_RELEASE: v0.0.65
   FIRST_BUILD: ${{ inputs.first_build }}
 
 jobs:
