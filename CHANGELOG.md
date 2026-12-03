@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G170: The registry lists core 0.0.66, and the workflows use core v0.0.66.
 - G169: The registry lists core 0.0.65, and the workflows use core v0.0.65.
 - G168: The workflows run no install check; the check of G167 contradicted the registry contract of core.
 - G167: Publish and the pull request check install each offered plugin with the sok of the core release.
