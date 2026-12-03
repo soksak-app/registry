@@ -4,6 +4,11 @@
       "id": "terminal",
       "version": "0.0.48",
       "reason": "Core refuses its plugin.json at install: the params of terminal.screen.rows declare required, minimum and maximum, which the manifest reader of core does not accept."
+    },
+    {
+      "id": "harness",
+      "version": "0.0.4",
+      "reason": "Its engines.soksak range >=0.0.61 contains core versions newer than the newest listed core; 0.0.5 declares ^0.0.61."
     }
   ],
   "sidecars": []

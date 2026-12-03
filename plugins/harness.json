@@ -49,6 +49,17 @@
         "soksak": ">=0.0.61"
       },
       "sidecars": {}
+    },
+    {
+      "version": "0.0.5",
+      "release": {
+        "url": "https://github.com/min-0-max/soksak-plugin-harness/releases/download/v0.0.5/soksak-plugin-harness-0.0.5.tgz",
+        "sha256": "33a0ec2f06a283dcaf70ffbf8b3ca0ca2c80b9afbb18fff1c84066245da2452e"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {}
     }
   ]
 }

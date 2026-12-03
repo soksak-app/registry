@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G163: registry는 harness 0.0.5를 올리고, 범위가 열린 harness 0.0.4를 철회한다.
 - G162: workflow의 build 단계는 sok이 release의 download 수를 읽는 데 쓰는 `GITHUB_TOKEN`을 넘긴다.
 - G161: registry는 core 0.0.61과 0.0.62, sidecar files 0.0.14, 목록의 plugin 13개의 `maker` 있는 release를 올리고, workflow는 core v0.0.62를 쓴다.
 - G131: publish와 pull request 검사가 게시된 index를 `--previous`로 넘긴다. 그래서 index에 나열된 release는 다시 내려받지 않고 이어 쓴다. `make build PREVIOUS=`는 첫 build를 실행한다.
