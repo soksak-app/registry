@@ -9,6 +9,16 @@
       "id": "harness",
       "version": "0.0.4",
       "reason": "Its engines.soksak range >=0.0.61 contains core versions newer than the newest listed core; 0.0.5 declares ^0.0.61."
+    },
+    {
+      "id": "terminal",
+      "version": "0.0.61",
+      "reason": "Its engines.soksak range ^0.0.61 admits core 0.0.61 and 0.0.62, whose sok refuses the schema keyword secret of terminal.session.stage at installation; 0.0.62 declares ^0.0.63."
+    },
+    {
+      "id": "soksak-plugin-agents-clubhouse",
+      "version": "0.0.33",
+      "reason": "Its plugin.json gives the Slider of the room settings an empty unit, which the sok of every listed core refuses at installation; 0.0.34 declares the unit turn."
     }
   ],
   "sidecars": []
