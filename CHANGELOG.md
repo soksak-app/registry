@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G162: The build steps of the workflows pass `GITHUB_TOKEN`, which sok reads for the download counts of the releases.
 - G161: The registry lists core 0.0.61 and 0.0.62, the sidecar files 0.0.14 and the releases with `maker` of the 13 listed plugins, and the workflows use core v0.0.62.
 - G131: Publish and the pull request check pass the published index as `--previous`, so a release that the index lists is carried and not downloaded again; `make build PREVIOUS=` runs a first build.
 - G159: The registry lists core 0.0.60 and clubhouse 0.0.32.

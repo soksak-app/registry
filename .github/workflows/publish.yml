@@ -48,6 +48,9 @@ jobs:
       - name: Check the core releases
         run: node registry/scripts/validate.mjs --check-core registry/core.json
       - name: Build the index
+        # sok reads the download counts of each release through the GitHub API with GITHUB_TOKEN; without it GitHub answers 403.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "$FIRST_BUILD" = "true" ]; then
             make -C registry build SOK="$RUNNER_TEMP/sok" PREVIOUS=

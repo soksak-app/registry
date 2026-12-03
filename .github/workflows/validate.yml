@@ -43,6 +43,9 @@ jobs:
         run: node base/scripts/validate.mjs --base base --head head --author "$AUTHOR" --sok "$RUNNER_TEMP/sok"
       # The index of the pull request is built from its data files with the sok of the core release; no file of the pull request runs.
       - name: Check the listed core versions
+        # sok reads the download counts of each release through the GitHub API with GITHUB_TOKEN; without it GitHub answers 403.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           registry="$RUNNER_TEMP/registry"
           mkdir "$registry"
