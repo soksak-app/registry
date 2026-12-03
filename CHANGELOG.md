@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G164: The registry lists core 0.0.63, and the workflows use core v0.0.63.
 - G163: The registry lists harness 0.0.5 and withdraws harness 0.0.4, whose range is open.
 - G162: The build steps of the workflows pass `GITHUB_TOKEN`, which sok reads for the download counts of the releases.
 - G161: The registry lists core 0.0.61 and 0.0.62, the sidecar files 0.0.14 and the releases with `maker` of the 13 listed plugins, and the workflows use core v0.0.62.

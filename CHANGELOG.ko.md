@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G164: registry는 core 0.0.63을 올리고, workflow는 core v0.0.63을 쓴다.
 - G163: registry는 harness 0.0.5를 올리고, 범위가 열린 harness 0.0.4를 철회한다.
 - G162: workflow의 build 단계는 sok이 release의 download 수를 읽는 데 쓰는 `GITHUB_TOKEN`을 넘긴다.
 - G161: registry는 core 0.0.61과 0.0.62, sidecar files 0.0.14, 목록의 plugin 13개의 `maker` 있는 release를 올리고, workflow는 core v0.0.62를 쓴다.
