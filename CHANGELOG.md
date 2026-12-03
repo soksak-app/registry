@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G167: Publish and the pull request check install each offered plugin with the sok of the core release.
 - G166: The registry lists core 0.0.64, terminal 0.0.62 and clubhouse 0.0.34, withdraws terminal 0.0.61 and clubhouse 0.0.33, and the workflows use core v0.0.64.
 - G164: The registry lists core 0.0.63, and the workflows use core v0.0.63.
 - G163: The registry lists harness 0.0.5 and withdraws harness 0.0.4, whose range is open.

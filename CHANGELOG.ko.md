@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G167: 게시와 pull request 검사는 core release의 sok으로 내놓은 각 plugin을 설치한다.
 - G166: registry는 core 0.0.64, terminal 0.0.62, clubhouse 0.0.34를 올리고, terminal 0.0.61과 clubhouse 0.0.33을 철회하며, workflow는 core v0.0.64를 쓴다.
 - G164: registry는 core 0.0.63을 올리고, workflow는 core v0.0.63을 쓴다.
 - G163: registry는 harness 0.0.5를 올리고, 범위가 열린 harness 0.0.4를 철회한다.

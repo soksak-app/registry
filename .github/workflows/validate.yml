@@ -54,3 +54,6 @@ jobs:
           done
           "$RUNNER_TEMP/sok" registry build "$registry" --previous https://soksak-app.github.io/registry/index.json
           node base/scripts/check-listed-cores.mjs --index "$registry/index.json" --releases https://github.com/soksak-app/core/releases/download
+      # The sok of the core release installs each plugin that the index offers that core in a new configuration directory.
+      - name: Check the installs
+        run: node base/scripts/check-installs.mjs --index "$RUNNER_TEMP/registry/index.json" --sok "$RUNNER_TEMP/sok" --core "${CORE_RELEASE#v}" --releases https://github.com/soksak-app/core/releases/download
