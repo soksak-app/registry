@@ -18,6 +18,19 @@
       "sidecars": {
         "@soksak/sidecar-files": ">=0.0.12"
       }
+    },
+    {
+      "version": "0.0.2",
+      "release": {
+        "url": "https://github.com/min-0-max/soksak-plugin-jipil/releases/download/v0.0.2/soksak-plugin-jipil-0.0.2.tgz",
+        "sha256": "74e5ffa5cd108054a8dd02eb3e781ac535fa714ff2027019c3da73a5e3c9a551"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {
+        "@soksak/sidecar-files": ">=0.0.12"
+      }
     }
   ]
 }

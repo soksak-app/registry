@@ -16,6 +16,17 @@
         "soksak": "^0.0.46"
       },
       "sidecars": {}
+    },
+    {
+      "version": "0.0.3",
+      "release": {
+        "url": "https://github.com/min-0-max/soksak-plugin-superpowers/releases/download/v0.0.3/soksak-plugin-superpowers-0.0.3.tgz",
+        "sha256": "62dbebc633c4bc004bc7f13b55f4c01f63d1d6caa3cd00433d46fd139d719bff"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {}
     }
   ]
 }

@@ -239,6 +239,19 @@
       "sidecars": {
         "@soksak/sidecar-files": ">=0.0.9"
       }
+    },
+    {
+      "version": "0.0.27",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-hwp/releases/download/v0.0.27/soksak-plugin-hwp-0.0.27.tgz",
+        "sha256": "0aa43900f978f8bf5d6a582aaf62acdfba4f0687f663d9e375f483a5267abaf5"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {
+        "@soksak/sidecar-files": ">=0.0.9"
+      }
     }
   ]
 }

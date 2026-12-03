@@ -70,6 +70,19 @@
       "sidecars": {
         "@soksak/sidecar-files": ">=0.0.12"
       }
+    },
+    {
+      "version": "0.0.7",
+      "release": {
+        "url": "https://github.com/min-0-max/soksak-plugin-moai/releases/download/v0.0.7/soksak-plugin-moai-0.0.7.tgz",
+        "sha256": "baa2846ccc932c3403eb725853f9855030ec9b7dd1dbadd7c919c93409864de2"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {
+        "@soksak/sidecar-files": ">=0.0.12"
+      }
     }
   ]
 }

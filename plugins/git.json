@@ -27,6 +27,17 @@
         "soksak": "^0.0.53"
       },
       "sidecars": {}
+    },
+    {
+      "version": "0.0.3",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-git/releases/download/v0.0.3/soksak-plugin-git-0.0.3.tgz",
+        "sha256": "22b339161949e14ff33bf9938e818fae79fa84b25efb81c355b965a860f3615a"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {}
     }
   ]
 }

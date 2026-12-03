@@ -225,6 +225,17 @@
         "soksak": "^0.0.41"
       },
       "sidecars": {}
+    },
+    {
+      "version": "0.0.31",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-browser/releases/download/v0.0.31/soksak-plugin-browser-0.0.31.tgz",
+        "sha256": "dd2041d09835b345d9f8fe542968e1ee28b9862904052510bdf8c1a32dd7bf77"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {}
     }
   ]
 }

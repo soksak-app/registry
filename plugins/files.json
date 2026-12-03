@@ -239,6 +239,19 @@
       "sidecars": {
         "@soksak/sidecar-files": ">=0.0.9"
       }
+    },
+    {
+      "version": "0.0.31",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-files/releases/download/v0.0.31/soksak-plugin-files-0.0.31.tgz",
+        "sha256": "332a52b7cdef31fc2f9cd3909c45e6f80d139184aaaadcddda82bd342a11196c"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {
+        "@soksak/sidecar-files": ">=0.0.9"
+      }
     }
   ]
 }
