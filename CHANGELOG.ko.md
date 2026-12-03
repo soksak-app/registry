@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G171: registry는 core 0.0.67을 올리고, workflow는 core v0.0.67을 쓴다.
 - G170: registry는 core 0.0.66을 올리고, workflow는 core v0.0.66을 쓴다.
 - G169: registry는 core 0.0.65를 올리고, workflow는 core v0.0.65를 쓴다.
 - G168: workflow는 설치 검사를 실행하지 않는다. G167의 검사는 core의 registry 계약과 어긋났다.
