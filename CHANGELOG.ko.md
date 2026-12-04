@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G180: registry는 sidecar files 0.0.15와 vt-alacritty 0.0.52를 `darwin-arm64`와 `linux-x64` release와 함께 올리므로 starter pack이 Linux x64에 설치된다.
 - G178: registry는 agents 0.0.16을 올린다.
 - G179: registry는 agent-gui 0.0.3을 올린다.
 - G175: registry는 agents 0.0.15를 올린다.
