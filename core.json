@@ -544,6 +544,23 @@
           "sha256": "e9a9804902b703b7845a86009cf9b62fbc0003f5c262d1d43c66c98ca3445da6"
         }
       }
+    },
+    {
+      "version": "0.0.69",
+      "releases": {
+        "darwin-arm64-mygo": {
+          "url": "https://github.com/soksak-app/core/releases/download/v0.0.69/soksak-0.0.69-darwin-arm64-mygo.zip",
+          "sha256": "347552467481a4c3768ad500ef3ce7fffec83b6899f4f4e363eb47301eac9ba1"
+        },
+        "darwin-arm64-tauriv2": {
+          "url": "https://github.com/soksak-app/core/releases/download/v0.0.69/soksak-0.0.69-darwin-arm64-tauriv2.zip",
+          "sha256": "1316bea7c59391ee427d2c472d4ce0a60a5c3816a2b88a96d8fd33679213809b"
+        },
+        "darwin-arm64-wailsv3": {
+          "url": "https://github.com/soksak-app/core/releases/download/v0.0.69/soksak-0.0.69-darwin-arm64-wailsv3.zip",
+          "sha256": "991e1e783a5adf6e40580cb064a74768ecf4e65982bbcae5835af672cfea5b90"
+        }
+      }
     }
   ]
 }

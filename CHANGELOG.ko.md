@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G174: registry는 core 0.0.69를 올리고, workflow는 core v0.0.69를 쓴다.
 - G173: registry는 agents 0.0.14를 올린다.
 - G172: registry는 terminal 0.0.64와 clubhouse 0.0.35를 올린다.
 - G171: registry는 core 0.0.67을 올리고, workflow는 core v0.0.67을 쓴다.
