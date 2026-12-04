@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G186: registry는 agents 0.0.18을 올린다.
 - G185: registry는 core 0.0.72를 올리고, workflow는 core v0.0.72를 쓴다.
 - G184: registry는 terminal 0.0.65를 올린다.
 - G183: registry는 agent-gui 0.0.4를 올린다.

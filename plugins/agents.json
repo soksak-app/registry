@@ -189,6 +189,17 @@
         "soksak": "^0.0.69"
       },
       "sidecars": {}
+    },
+    {
+      "version": "0.0.18",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-agents/releases/download/v0.0.18/soksak-plugin-agents-0.0.18.tgz",
+        "sha256": "5021db6fc1d0766b553357112a096ff5a7e0ed55fc8f6bd0f867efa8c6539ade"
+      },
+      "engines": {
+        "soksak": "^0.0.72"
+      },
+      "sidecars": {}
     }
   ]
 }
