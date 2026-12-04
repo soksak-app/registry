@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G187: The registry lists agent-gui 0.0.5.
 - G186: The registry lists agents 0.0.18.
 - G185: The registry lists core 0.0.72, and the workflows use core v0.0.72.
 - G184: The registry lists terminal 0.0.65.
