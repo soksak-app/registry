@@ -2,6 +2,7 @@
 
 [English](features.md)
 
+- [o] G180 — P0, agents A115 다음: registry는 agents 0.0.17을 올린다. 이 버전의 agents.session.clear는 탭에 있는 에이전트 CLI의 입력 줄을 비운다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G178 — P0, agents A113 다음: registry는 agents 0.0.16을 올린다. 이 버전의 release 파일은 프로그램 `session`을 실행 파일로 담고, 페이지는 `person-home`을 인자와 함께 실행하며, `terminalPlugin` 터미널 plugin의 탭에 그 plugin의 명령으로 탭의 surface에서 쓴다. core 0.0.69를 요구한다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G175 — P0, agents A107 다음: registry는 agents 0.0.15를 올린다. 이 버전의 지난 세션 그룹은 claude 세션과 함께 codex 홈의 thread를 나열한다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G166 — P0, core F1791, terminal P253, clubhouse C183 다음: registry는 core 0.0.64, terminal 0.0.62, soksak-plugin-agents-clubhouse 0.0.34를 올리고, `publish.yml`과 `validate.yml`의 `CORE_RELEASE`는 v0.0.64다. `revoked.json`은 terminal 0.0.61과 soksak-plugin-agents-clubhouse 0.0.33을 철회한다. terminal 0.0.61의 범위 `^0.0.61`은 schema keyword `secret`을 거부하는 sok을 가진 core 0.0.61과 0.0.62를 받고, clubhouse 0.0.33의 Slider는 모든 목록 core의 sok이 거부하는 빈 unit을 가진다. core 0.0.64는 plugin이 요구하는 category와 관계없이 plugin을 설치한다(F1799). 결과: core v0.0.64의 sok으로 `make build`, `check-listed-cores.mjs`, `check-installs.mjs`, `make test`가 통과한다.

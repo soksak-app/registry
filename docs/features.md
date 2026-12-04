@@ -2,6 +2,7 @@
 
 [한국어](features.ko.md)
 
+- [o] G180 — P0, follows agents A115: The registry lists agents 0.0.17, whose agents.session.clear empties the input line of the agent CLI of a tab. Result: the build of the index lists the version.
 - [o] G178 — P0, follows agents A113: The registry lists agents 0.0.16, whose release file holds its program `session` as an executable file, whose pages run `person-home` with its argument, and which writes to a tab of the terminal plugin of `terminalPlugin` through the commands of that plugin on the surface of the tab; it requires core 0.0.69. Result: the build of the index lists the version.
 - [o] G175 — P0, follows agents A107: The registry lists agents 0.0.15, whose group of past sessions lists the threads of the codex homes beside the claude sessions. Result: the build of the index lists the version.
 - [o] G166 — P0, follows core F1791, terminal P253 and clubhouse C183: The registry lists core 0.0.64, terminal 0.0.62 and soksak-plugin-agents-clubhouse 0.0.34, `CORE_RELEASE` of `publish.yml` and `validate.yml` is v0.0.64, and `revoked.json` withdraws terminal 0.0.61, whose range `^0.0.61` admits core 0.0.61 and 0.0.62, whose sok refuses its schema keyword `secret`, and soksak-plugin-agents-clubhouse 0.0.33, whose Slider has an empty unit that the sok of every listed core refuses. Core 0.0.64 installs a plugin whatever category it requires (F1799). Result: with the sok of core v0.0.64, `make build`, `check-listed-cores.mjs`, `check-installs.mjs` and `make test` pass.

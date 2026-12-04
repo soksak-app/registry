@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G180: registry는 agents 0.0.17을 올린다.
 - G178: registry는 agents 0.0.16을 올린다.
 - G179: registry는 agent-gui 0.0.3을 올린다.
 - G175: registry는 agents 0.0.15를 올린다.

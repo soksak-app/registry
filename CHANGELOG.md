@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G180: The registry lists agents 0.0.17.
 - G178: The registry lists agents 0.0.16.
 - G179: The registry lists agent-gui 0.0.3.
 - G175: The registry lists agents 0.0.15.
