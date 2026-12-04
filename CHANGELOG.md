@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G189: The registry lists the sidecar vt-alacritty 0.0.53 and terminal 0.0.66.
 - G188: The registry lists agent-gui 0.0.6.
 - G187: The registry lists agent-gui 0.0.5.
 - G186: The registry lists agents 0.0.18.

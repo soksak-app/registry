@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G189: registry는 sidecar vt-alacritty 0.0.53과 terminal 0.0.66을 올린다.
 - G188: registry는 agent-gui 0.0.6을 올린다.
 - G187: registry는 agent-gui 0.0.5를 올린다.
 - G186: registry는 agents 0.0.18을 올린다.
