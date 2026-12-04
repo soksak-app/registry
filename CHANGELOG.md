@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G181: The registry lists the sidecars files 0.0.15 and vt-alacritty 0.0.52 with their `darwin-arm64` and `linux-x64` releases, so the starter pack installs on Linux x64.
 - G180: The registry lists agents 0.0.17.
 - G178: The registry lists agents 0.0.16.
 - G179: The registry lists agent-gui 0.0.3.
