@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G183: registry는 agent-gui 0.0.4를 올린다.
 - G182: registry는 core 0.0.71을 올리고, workflow는 core v0.0.71을 쓴다.
 - G181: registry는 sidecar files 0.0.15와 vt-alacritty 0.0.52를 `darwin-arm64`와 `linux-x64` release와 함께 올리므로 starter pack이 Linux x64에 설치된다.
 - G180: registry는 agents 0.0.17을 올린다.

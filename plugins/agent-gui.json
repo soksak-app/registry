@@ -27,6 +27,17 @@
         "soksak": "^0.0.69"
       },
       "sidecars": {}
+    },
+    {
+      "version": "0.0.4",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-agent-gui/releases/download/v0.0.4/soksak-plugin-agent-gui-0.0.4.tgz",
+        "sha256": "29b9be704706f451ef9e9ea0c377e5b637e3fc809d48447a5ab25e90cfdd011d"
+      },
+      "engines": {
+        "soksak": "^0.0.71"
+      },
+      "sidecars": {}
     }
   ]
 }

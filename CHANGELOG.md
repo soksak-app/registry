@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G183: The registry lists agent-gui 0.0.4.
 - G182: The registry lists core 0.0.71, and the workflows use core v0.0.71.
 - G181: The registry lists the sidecars files 0.0.15 and vt-alacritty 0.0.52 with their `darwin-arm64` and `linux-x64` releases, so the starter pack installs on Linux x64.
 - G180: The registry lists agents 0.0.17.
