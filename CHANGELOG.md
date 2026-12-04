@@ -134,3 +134,4 @@
   browser 0.0.7, editor 0.0.7, files 0.0.8, hwp 0.0.5, terminal 0.0.21,
   sidecar-files 0.0.8 and sidecar-vt 0.0.17. No registry entry or published
   state changed.
+- G176: The registry lists agent-gui 0.0.2.

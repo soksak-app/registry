@@ -1,0 +1,21 @@
+{
+  "id": "agent-gui",
+  "package": "soksak-plugin-agent-gui",
+  "name": "에이전트 GUI",
+  "description": "Agent GUI plugin: a conversation view of an agent session that runs in a terminal tab, beside that tab in the same card.",
+  "license": "MIT",
+  "repository": "https://github.com/soksak-app/plugin-agent-gui",
+  "versions": [
+    {
+      "version": "0.0.2",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-agent-gui/releases/download/v0.0.2/soksak-plugin-agent-gui-0.0.2.tgz",
+        "sha256": "d3162d8109e762653facefbb7f2087546419f607195ad6c0f8eec3ba8efcfccd"
+      },
+      "engines": {
+        "soksak": "^0.0.69"
+      },
+      "sidecars": {}
+    }
+  ]
+}

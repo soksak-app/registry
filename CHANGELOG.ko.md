@@ -130,3 +130,4 @@
 - G54는 component 게시를 계속 기다린다. Candidate projection은 browser 0.0.7,
   editor 0.0.7, files 0.0.8, hwp 0.0.5, terminal 0.0.21, sidecar-files
   0.0.8, sidecar-vt 0.0.17을 기록한다. Registry entry나 게시 상태는 바뀌지 않았다.
+- G176: registry는 agent-gui 0.0.2를 올린다.
