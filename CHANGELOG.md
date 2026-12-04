@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G175: The registry lists agents 0.0.15.
 - G174: The registry lists core 0.0.69, and the workflows use core v0.0.69.
 - G173: The registry lists agents 0.0.14.
 - G172: The registry lists terminal 0.0.64 and clubhouse 0.0.35.

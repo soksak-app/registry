@@ -2,6 +2,7 @@
 
 [English](features.md)
 
+- [o] G175 — P0, agents A107 다음: registry는 agents 0.0.15를 올린다. 이 버전의 지난 세션 그룹은 claude 세션과 함께 codex 홈의 thread를 나열한다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G166 — P0, core F1791, terminal P253, clubhouse C183 다음: registry는 core 0.0.64, terminal 0.0.62, soksak-plugin-agents-clubhouse 0.0.34를 올리고, `publish.yml`과 `validate.yml`의 `CORE_RELEASE`는 v0.0.64다. `revoked.json`은 terminal 0.0.61과 soksak-plugin-agents-clubhouse 0.0.33을 철회한다. terminal 0.0.61의 범위 `^0.0.61`은 schema keyword `secret`을 거부하는 sok을 가진 core 0.0.61과 0.0.62를 받고, clubhouse 0.0.33의 Slider는 모든 목록 core의 sok이 거부하는 빈 unit을 가진다. core 0.0.64는 plugin이 요구하는 category와 관계없이 plugin을 설치한다(F1799). 결과: core v0.0.64의 sok으로 `make build`, `check-listed-cores.mjs`, `check-installs.mjs`, `make test`가 통과한다.
 - [o] G174 — P0, core F1819 다음: registry는 application zip 세 개를 가진 core 0.0.69를 올리고, `publish.yml`과 `validate.yml`의 `CORE_RELEASE`는 v0.0.69이다. core 0.0.69에서 view는 자기 plugin의 category 설정이 가리키는 plugin의 선언된 command를 실행하고 선언된 status를 따르며, 의존 plugin과 같이 그 plugin의 surface를 적을 수 있다(F1816, F1818). owner의 tab이 제공하지 않는 다른 plugin의 command나 status는 그것을 제공하는 첫 section이 제공한다(F1817). 결과: core v0.0.69의 sok으로 `make build`, `check-listed-cores.mjs`, `make test`가 통과한다.
 - [o] G173 — P0, agents A105 다음: registry는 agents 0.0.14를 올린다. 이 버전은 claude와 codex 에이전트 탭의 세션을 따라가며 제목, 상태, 대화, meta 값, 지난 세션, 알림과 함께 읽기, 입력, 답하기, 멈추기, 재개 명령을 준다. 결과: 인덱스 빌드가 그 버전을 나열한다.
