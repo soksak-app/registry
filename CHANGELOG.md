@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G179: The registry lists agent-gui 0.0.3.
 - G175: The registry lists agents 0.0.15.
 - G174: The registry lists core 0.0.69, and the workflows use core v0.0.69.
 - G173: The registry lists agents 0.0.14.

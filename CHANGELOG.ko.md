@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G179: registry는 agent-gui 0.0.3을 올린다.
 - G175: registry는 agents 0.0.15를 올린다.
 - G174: registry는 core 0.0.69를 올리고, workflow는 core v0.0.69를 쓴다.
 - G173: registry는 agents 0.0.14를 올린다.
