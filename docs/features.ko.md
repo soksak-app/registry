@@ -2,6 +2,7 @@
 
 [English](features.md)
 
+- [o] G190 — P0, agents A124 다음: registry는 agents 0.0.19를 올린다. 이 버전의 세션 모델은 턴의 중단을 턴을 끝내는 system 이벤트 `interrupt`로 읽고, `agents.session.view {viewer, tab}`으로 다른 plugin의 view가 터미널 탭의 세션을 보여 준다고 선언하므로 그 view가 보이는 동안 세션은 알림을 주지 않는다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G186 — P0, agents A121 다음: registry는 agents 0.0.18을 올린다. 이 버전의 서비스는 모든 창에서 agents의 명령과 상태를 제공하고, agents.session.resume은 재개한 세션을 소유하는 터미널 탭을 연다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G185 — P0, core F1832 다음: registry는 application zip 세 개를 가진 core 0.0.72를 올리고, `publish.yml`과 `validate.yml`의 `CORE_RELEASE`는 v0.0.72이다. core 0.0.72는 plugin.json의 `service`를 읽는다. core는 plugin의 page를 각 window에서 표시 없는 service surface `service/<window>/<plugin>`으로 실행하므로, plugin의 command와 status는 tab, section, layout 없이 답한다. `core.service.reload`가 그것을 다시 시작하고, window가 다른 project를 보이면 다시 시작한다(F1831). section과 service surface의 owned session이 시작한 process는 role identity를 가진다(F1830). 결과: core v0.0.72의 sok으로 `make build`, `check-listed-cores.mjs`, `make test`가 통과한다.
 - [o] G184 — P0, terminal P259 다음: registry는 core `^0.0.63`용 terminal 0.0.65를 올린다. 그 `terminal.screen.rows`는 `core.session.read`의 행처럼 평문에서 행의 빈 셀마다 제 열에 공백을 둔다(P258). 결과: index build가 이 version을 나열한다.
