@@ -247,6 +247,17 @@
         "soksak": "^0.0.61"
       },
       "sidecars": {}
+    },
+    {
+      "version": "0.0.35",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-agents-clubhouse/releases/download/v0.0.35/soksak-plugin-agents-clubhouse-0.0.35.tgz",
+        "sha256": "43a5d8be951db0e291765f39cafd9269813037a2de3fee632bae708420cf91d8"
+      },
+      "engines": {
+        "soksak": "^0.0.61"
+      },
+      "sidecars": {}
     }
   ]
 }

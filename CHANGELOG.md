@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G172: The registry lists terminal 0.0.64 and clubhouse 0.0.35.
 - G171: The registry lists core 0.0.67, and the workflows use core v0.0.67.
 - G170: The registry lists core 0.0.66, and the workflows use core v0.0.66.
 - G169: The registry lists core 0.0.65, and the workflows use core v0.0.65.
