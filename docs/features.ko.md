@@ -2,6 +2,7 @@
 
 [English](features.md)
 
+- [o] G196 — P0, sidecar-vt S301 다음: registry는 `darwin-arm64`와 `linux-x64` release를 가진 sidecar vt-alacritty 0.0.54를 올린다. session이 끝난 표면은 close까지 마지막 화면을 지니고 각 configure에서 그것을 그리며 `open {restart: true}`나 attach로 다시 시작하고(S298), deferred owned session은 `core.session.open {deferred, env}`와 `core.session.start`가 요구하듯 open의 `env`로 `start`에서 시작한다(S300). `add-version.mjs`가 게시된 release에서 version을 썼고, 그 `sha256`은 GitHub release asset의 digest와 같다. 결과: index build가 그 version을 나열한다.
 - [o] G195 — P0, agent-gui G36 다음: registry는 agent-gui 0.0.7을 올린다. 이 버전의 GUI는 자기 탭이 아니라 claude-code와 codex의 터미널 탭 위의 탭 오버레이 `agent-gui.gui`이고, 그 탭에서 끝났다가 다시 시작한 에이전트를 따라가며, agents 0.0.21로 그 탭에서 세션을 재개하고, 중단을 그 자체의 행으로 그린다. core `^0.0.74`에서 돈다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G194 — P0, core F1849 다음: registry는 application zip 세 개를 가진 core 0.0.75를 올리고, `publish.yml`과 `validate.yml`의 `CORE_RELEASE`는 v0.0.75다. core 0.0.75에서 플러그인은 `tabOverlays`를 선언하고, core는 그 view를 맞는 플러그인의 탭 위에 종류 `overlay`의 표면으로 그리며, `tabActions`를 가진 manifest는 거부된다(F1844). 결과: core v0.0.75의 sok으로 index build와 `check-listed-cores.mjs`가 통과한다.
 - [o] G193 — P0, agents A131 다음: registry는 agents 0.0.21을 올린다. 이 버전의 `agents.session.resume`은 에이전트가 끝난 터미널 탭 `tab`을 받아 그 셸의 프롬프트에 재개를 입력하므로, 그 탭과 그 위에 그려진 페이지가 재개된 세션을 따라간다. 결과: 인덱스 빌드가 그 버전을 나열한다.
