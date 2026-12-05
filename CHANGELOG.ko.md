@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G194: registry는 core 0.0.75를 올리고, workflow는 core v0.0.75를 쓴다.
 - G193: registry는 agents 0.0.21을 올린다.
 - G192: registry는 agents 0.0.20을 올린다.
 - G191: registry는 core 0.0.73을 올리고, workflow는 core v0.0.73을 쓴다.

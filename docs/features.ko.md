@@ -2,6 +2,7 @@
 
 [English](features.md)
 
+- [o] G194 — P0, core F1849 다음: registry는 application zip 세 개를 가진 core 0.0.75를 올리고, `publish.yml`과 `validate.yml`의 `CORE_RELEASE`는 v0.0.75다. core 0.0.75에서 플러그인은 `tabOverlays`를 선언하고, core는 그 view를 맞는 플러그인의 탭 위에 종류 `overlay`의 표면으로 그리며, `tabActions`를 가진 manifest는 거부된다(F1844). 결과: core v0.0.75의 sok으로 index build와 `check-listed-cores.mjs`가 통과한다.
 - [o] G193 — P0, agents A131 다음: registry는 agents 0.0.21을 올린다. 이 버전의 `agents.session.resume`은 에이전트가 끝난 터미널 탭 `tab`을 받아 그 셸의 프롬프트에 재개를 입력하므로, 그 탭과 그 위에 그려진 페이지가 재개된 세션을 따라간다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G192 — P0, agents A127 다음: registry는 agents 0.0.20을 올린다. 이 버전의 `session watch`는 실행하는 동안 파일 시각을 `since`와 비교하므로 시스템의 감시가 알리지 않은 변경도 watch를 끝내고, 세션 모델은 에이전트가 기록을 하나도 쓰기 전에 사람이 중단한 claude 턴을 끝내며, 세션의 GUI가 터미널 탭 위에 그려지므로 `agents.session.view`를 없앤다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G191 — P0, core F1841 다음: registry는 application zip 세 개를 가진 core 0.0.73을 올리고, `publish.yml`과 `validate.yml`의 `CORE_RELEASE`는 v0.0.73이다. core 0.0.73에서는 service의 owned session이 재시작 뒤에도 남고, service와 window의 diagnostics, section, dialog id가 유지되며, tab의 view가 자기 tab의 params를 바꾸고, command handler가 core가 실행의 channel로 정한 caller를 받으며(F1842), terminal read spec이 sidecar-vt의 alternate event를 따른다(F1843). 결과: core v0.0.73의 sok으로 `make build`, `check-listed-cores.mjs`, `make test`가 통과한다.
