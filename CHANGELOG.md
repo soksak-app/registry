@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G193: The registry lists agents 0.0.21.
 - G192: The registry lists agents 0.0.20.
 - G191: The registry lists core 0.0.73, and the workflows use core v0.0.73.
 - G190: The registry lists agents 0.0.19.
