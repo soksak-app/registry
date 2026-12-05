@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G192: The registry lists agents 0.0.20.
 - G191: The registry lists core 0.0.73, and the workflows use core v0.0.73.
 - G190: The registry lists agents 0.0.19.
 - G189: The registry lists the sidecar vt-alacritty 0.0.53 and terminal 0.0.66.
