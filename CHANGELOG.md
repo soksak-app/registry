@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G195: The registry lists agent-gui 0.0.7.
 - G194: The registry lists core 0.0.75, and the workflows use core v0.0.75.
 - G193: The registry lists agents 0.0.21.
 - G192: The registry lists agents 0.0.20.
