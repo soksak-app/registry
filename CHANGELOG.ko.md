@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G191: registry는 core 0.0.73을 올리고, workflow는 core v0.0.73을 쓴다.
 - G190: registry는 agents 0.0.19를 올린다.
 - G189: registry는 sidecar vt-alacritty 0.0.53과 terminal 0.0.66을 올린다.
 - G188: registry는 agent-gui 0.0.6을 올린다.
