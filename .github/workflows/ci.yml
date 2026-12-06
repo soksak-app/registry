@@ -2,25 +2,21 @@ name: ci
 # build-machine: skip build reason=the registry has no build of its own; the publish workflow builds the index
 # build-machine: skip smoke reason=the registry is data; the applications read it on their first run
 
+# The checks run only on a clear intent: publish.yml calls this workflow before it publishes the index, the release of the
+# registry, and a person can start it by hand. A pull request starts nothing; validate.yml checks the entries of a pull request
+# (core docs/spec/registry.md#merge-and-publication and core docs/spec/installation.md#release-checks).
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_call:
+  workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@v4
-        with:
-          # The commit message check reads every commit of the pushed range.
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
       - uses: pnpm/action-setup@v4
       - name: Test
         run: make test
-      - name: Pushed range
-        if: github.event_name == 'pull_request' || github.event.before != '0000000000000000000000000000000000000000'
-        run: make check-push RANGE=${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}..{1}', github.event.before, github.sha) }}

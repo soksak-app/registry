@@ -1,7 +1,9 @@
-// The check-push target runs the checks that a push needs, and the pre-push hook runs check-push on the pushed range (G106).
+// The make targets of the registry and its workflows: publish.yml publishes the index on each push to main, the release of the
+// registry, after the checks of ci.yml; ci.yml runs only when publish.yml calls it or a person starts it, and no git hook runs at
+// a push (G197, core docs/spec/installation.md#release-checks).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -9,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Prints the recipe of a target without running it; the recipe lines name every command the target runs.
-// MAKEFLAGS and RANGE come from an outer make (the pre-push hook passes RANGE), so they are removed to print the default range.
+// MAKEFLAGS and RANGE may come from an outer make, so they are removed.
 // A make run inside another make prints its directory, so the recipe is printed without it.
 function recipe(target) {
   const env = { ...process.env };
@@ -20,18 +22,23 @@ function recipe(target) {
   return result.stdout;
 }
 
-// A published commit is kept, so the push checks its message and the checklist history it records; CI runs the tests on
-// the pushed commits.
-test("make check-push runs the commit message check and the checklist history check of the pushed range", () => {
-  assert.deepEqual(recipe("check-push").trim().split("\n"), [
-    'pnpm exec sok-check commits "origin/main..HEAD"',
-    'pnpm exec sok-check docs --range "origin/main..HEAD"',
-  ]);
+const workflow = (name) => readFileSync(join(root, ".github", "workflows", name), "utf8");
+
+test("ci.yml runs only when publish.yml calls it or a person starts it, with no step that depends on the event (G197)", () => {
+  const ci = workflow("ci.yml");
+  assert.match(ci, /^on:\n {2}workflow_call:\n {2}workflow_dispatch:\n(?! )/m, "ci.yml must start only when publish.yml calls it or a person starts it");
+  assert.doesNotMatch(ci, /github\.event/, "no step of ci.yml may depend on the event that started it");
 });
 
-test("the pre-push hook runs make check-push on the pushed range", () => {
-  const hook = readFileSync(join(root, ".githooks", "pre-push"), "utf8");
-  assert.match(hook, /make -C "\$root" check-push RANGE="\$base\.\.\$local_sha"/);
+test("publish.yml publishes on a push to main after the checks of ci.yml (G197)", () => {
+  const publish = workflow("publish.yml");
+  assert.match(publish, /^on:\n {2}push:\n {4}branches: \[main\]\n/m, "publish.yml must publish each push to main");
+  assert.match(publish, /^ {2}checks:\n(?: {4}.+\n)* {4}uses: \.\/\.github\/workflows\/ci\.yml\n/m, "publish.yml must run ci.yml as its checks");
+  assert.match(publish, /^ {2}publish:\n {4}needs: checks\n/m, "publish.yml must publish only after its checks pass");
+});
+
+test("no git hook runs at a push (G197)", () => {
+  assert.equal(existsSync(join(root, ".githooks", "pre-push")), false, "a pre-push hook runs checks at a push");
 });
 
 // The environment check of the installed cohort drives the published core application (G108); it gates no release, so
