@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G200: The registry lists the sidecars vt-alacritty 0.0.55 and files 0.0.16.
 - G199: The registry lists core 0.0.76, and the workflows use core v0.0.76.
 - G196: The registry lists the sidecar vt-alacritty 0.0.54.
 - G195: The registry lists agent-gui 0.0.7.
