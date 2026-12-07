@@ -327,6 +327,24 @@
           "sha256": "c7833ec8c9d78e71ac2fee525c8979967a9d8f62635c98724d4f58a2667575de"
         }
       }
+    },
+    {
+      "version": "0.0.56",
+      "protocol": 1,
+      "releases": {
+        "darwin-arm64": {
+          "url": "https://github.com/soksak-app/sidecar-vt/releases/download/v0.0.56/soksak-sidecar-vt-alacritty-0.0.56-darwin-arm64.tgz",
+          "sha256": "4751e91aa2502c1390a4ff85f281f55eb4490d108e40b6161efdb1ddb38793a2"
+        },
+        "linux-x64": {
+          "url": "https://github.com/soksak-app/sidecar-vt/releases/download/v0.0.56/soksak-sidecar-vt-alacritty-0.0.56-linux-x64.tgz",
+          "sha256": "fc52a93b16f695e946c35becb77ffbcdad18fa7ae8972b3df2f4d048b12ca965"
+        },
+        "windows-x64": {
+          "url": "https://github.com/soksak-app/sidecar-vt/releases/download/v0.0.56/soksak-sidecar-vt-alacritty-0.0.56-windows-x64.tgz",
+          "sha256": "de431352ec5c4917028f8bc2ee9be8db1f28e1f78b1ee9cc5ccf5f5d647225ad"
+        }
+      }
     }
   ]
 }

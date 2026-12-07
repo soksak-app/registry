@@ -89,6 +89,24 @@
           "sha256": "cc7aa960f3bcaa95a77023f1803b4931b3eb8e71ae19c2d414216ae08ef2c51c"
         }
       }
+    },
+    {
+      "version": "0.0.17",
+      "protocol": 1,
+      "releases": {
+        "darwin-arm64": {
+          "url": "https://github.com/soksak-app/sidecar-files/releases/download/v0.0.17/soksak-sidecar-files-0.0.17-darwin-arm64.tgz",
+          "sha256": "9139e78543b95d1465352baf8ba58e11ee1cf2add3b4f0b74025fa6a0b27f17e"
+        },
+        "linux-x64": {
+          "url": "https://github.com/soksak-app/sidecar-files/releases/download/v0.0.17/soksak-sidecar-files-0.0.17-linux-x64.tgz",
+          "sha256": "ea517d1ce05f4758386c218966c8a4cd258732b71c112ac6bd784079bef33d0b"
+        },
+        "windows-x64": {
+          "url": "https://github.com/soksak-app/sidecar-files/releases/download/v0.0.17/soksak-sidecar-files-0.0.17-windows-x64.tgz",
+          "sha256": "61777be5c5fe84aac42a1d93fc3bb75514411d8a377b24c37a95eaa370026d86"
+        }
+      }
     }
   ]
 }

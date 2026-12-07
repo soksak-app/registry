@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G204: registry는 `windows-x64` release를 가진 sidecar vt-alacritty 0.0.56과 files 0.0.17을 올린다.
 - G203: registry는 agent-gui 0.0.8을 올린다.
 - G202: registry는 agents 0.0.22를 올린다.
 - G201: registry는 terminal 0.0.67을 올린다.
