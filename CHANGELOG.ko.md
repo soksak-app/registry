@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G201: registry는 terminal 0.0.67을 올린다.
 - G200: registry는 sidecar vt-alacritty 0.0.55와 files 0.0.16을 올린다.
 - G199: registry는 core 0.0.76을 올리고, workflow는 core v0.0.76을 쓴다.
 - G196: registry는 sidecar vt-alacritty 0.0.54를 올린다.

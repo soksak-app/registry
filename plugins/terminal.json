@@ -499,6 +499,19 @@
       "sidecars": {
         "@soksak/sidecar-vt-alacritty": "^0.0.53"
       }
+    },
+    {
+      "version": "0.0.67",
+      "release": {
+        "url": "https://github.com/soksak-app/plugin-terminal/releases/download/v0.0.67/soksak-plugin-terminal-0.0.67.tgz",
+        "sha256": "b2f50cb34e03250a99386361c6ffe6937231f6cf20846fc702d4a4519e676e5a"
+      },
+      "engines": {
+        "soksak": "^0.0.63"
+      },
+      "sidecars": {
+        "@soksak/sidecar-vt-alacritty": "^0.0.54"
+      }
     }
   ]
 }
