@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G203: The registry lists agent-gui 0.0.8.
 - G202: The registry lists agents 0.0.22.
 - G201: The registry lists terminal 0.0.67.
 - G200: The registry lists the sidecars vt-alacritty 0.0.55 and files 0.0.16.

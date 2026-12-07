@@ -2,6 +2,7 @@
 
 [English](features.md)
 
+- [o] G203 — P0, agent-gui G84 다음: registry는 agent-gui 0.0.8을 올린다. 이 버전은 core의 component kit으로 GUI를 그리고(G54), 권한 요청이 묻는 것을 보여 주며(G40), effort와 남은 사용량을 보여 주고(G44), 입력 줄과 초안을 공유하며(G62), sign-in, 주소, form에 답한다(G63). agents 0.0.22를 요구하고(G83) core `^0.0.76`에서 돈다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G202 — P0, agents A169 다음: registry는 agents 0.0.22를 올린다. 이 버전은 끝난 탭에서 세션을 재개하고(A133, A141), MCP 서버의 질문과 sign-in에 답하며(A150, A153), 입력 줄의 초안을 공유하고(A154), effort와 limit을 한 모양으로 이름 짓고(A142), owned session의 화면을 읽으며 그래서 core `^0.0.76`을 요구한다(A158). 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G201 — P0, terminal P276 다음: registry는 terminal 0.0.67을 올린다. 이 버전은 끝난 session을 다시 시작하고(P263), session의 끝을 보여 주며(P265), 프로그램의 주소를 창에서 열고(P270), 표면의 sidecar 오류를 알린다(P275). core `^0.0.63`과 vt-alacritty `^0.0.54`에서 돈다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G200 — P0, sidecar-vt S328과 sidecar-files S70 다음: registry는 `darwin-arm64`와 `linux-x64` release를 가진 sidecar vt-alacritty 0.0.55와 files 0.0.16을 올린다. vt-alacritty 0.0.55는 owned session의 화면을 지켜보고(S310), read로 각 행의 cell을 주며(S324), session의 주소를 그 창에서 열고(S305), 영역이 다시 그릴 때 현재 화면을 그린다(S328). files 0.0.16은 SIGTERM에 cleanup을 거쳐 끝난다(S70). `add-version.mjs`가 게시된 release로 버전을 썼고, 그 `sha256`은 각 GitHub release asset의 digest와 같다. 결과: 인덱스 빌드가 그 버전들을 나열한다.
