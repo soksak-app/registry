@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G202: The registry lists agents 0.0.22.
 - G201: The registry lists terminal 0.0.67.
 - G200: The registry lists the sidecars vt-alacritty 0.0.55 and files 0.0.16.
 - G199: The registry lists core 0.0.76, and the workflows use core v0.0.76.
