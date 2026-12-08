@@ -2,6 +2,7 @@
 
 [English](features.md)
 
+- [o] G207 — P0, sidecar-vt S332 다음: registry는 `darwin-arm64`, `linux-x64`, `windows-x64` release를 가진 sidecar vt-alacritty 0.0.57을 올린다. 0.0.57은 Windows에서 program의 마지막 출력 전부를 끝 전에 session에 넘기고(S332-1), 권한이 높은 관리자가 만든 private folder의 owner를 user로 만든다(S332-6). 결과: 인덱스 빌드가 세 platform과 함께 그 버전을 나열한다.
 - [o] G206 — P0, sidecar-alacritty S267 다음: registry는 `darwin-arm64`, `linux-x64`, `windows-x64` release를 가진 sidecar alacritty 0.0.14를 올린다. 0.0.14는 Windows x86_64 build를 가진 첫 release다(S266). 결과: 인덱스 빌드가 세 platform과 함께 그 버전을 나열한다.
 - [o] G205 — P0, plugin-terminal P282 다음: registry는 terminal 0.0.68을 올린다. 이 버전은 open 요청의 `browser`를 받고 실행 중인 세션에서 영역이 숨은 page의 open에 답하는 첫 release인 VT sidecar `^0.0.55`(P281)와 core `^0.0.63`을 요구한다. 결과: 인덱스 빌드가 그 버전을 나열한다.
 - [o] G204 — P0, sidecar-vt S331과 sidecar-files S76 다음: registry는 `darwin-arm64`, `linux-x64`, `windows-x64` release를 가진 sidecar vt-alacritty 0.0.56과 files 0.0.17을 올린다. 입력: terminal이 vt-alacritty `^0.0.54`를, files가 files `>=0.0.9`를 요구하는 Windows x64의 starter pack. 동작: 인덱스가 두 sidecar의 어느 버전에도 `windows-x64` release를 나열하지 않아서 설치가 `sidecar @soksak/sidecar-vt-alacritty has no version for windows-x64 that satisfies every installed plugin`으로 실패했다. 기대: vt-alacritty 0.0.56은 Windows x86_64 build를 가진 첫 release이고(S329, S330), files 0.0.17은 Windows x64 build를 가진 첫 release이며(S75, S76), 두 range가 이를 받아들인다. `add-version.mjs`가 게시된 release로 버전을 썼고, 그 `sha256`은 각 GitHub release asset의 digest와 같다.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G207: The registry lists the sidecar vt-alacritty 0.0.57 with its `windows-x64` release.
 - G206: The registry lists the sidecar alacritty 0.0.14 with its `windows-x64` release.
 - G205: The registry lists terminal 0.0.68.
 - G204: The registry lists the sidecars vt-alacritty 0.0.56 and files 0.0.17 with their `windows-x64` releases.
