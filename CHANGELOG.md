@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G205: The registry lists terminal 0.0.68.
 - G204: The registry lists the sidecars vt-alacritty 0.0.56 and files 0.0.17 with their `windows-x64` releases.
 - G203: The registry lists agent-gui 0.0.8.
 - G202: The registry lists agents 0.0.22.
