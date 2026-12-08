@@ -21,7 +21,8 @@ test("make test runs node --test with the runner limit of 120000 ms", () => {
   delete env.MAKEFLAGS;
   const result = spawnSync("make", ["-n", "--no-print-directory", "test"], { cwd: root, encoding: "utf8", env });
   assert.equal(result.status, 0, `make -n test failed: ${result.stderr}`);
-  assert.deepEqual(result.stdout.split("\n").filter((line) => line.startsWith("node --test")),
+  // The make of Windows ends the lines that it prints with CRLF.
+  assert.deepEqual(result.stdout.split(/\r?\n/).filter((line) => line.startsWith("node --test")),
     ["node --test --test-timeout=120000 test/"]);
 });
 

@@ -2,6 +2,7 @@
 
 [English](features.md)
 
+- [~] G208 — P1: registry의 test와 검사가 Windows에서 통과한다. 입력: Git Bash가 없는 Windows checkout. 동작: 모든 checkout은 LF 줄 끝을 가진다. validation은 바뀐 파일의 경로를 ENTRY처럼 folder 사이에 `/`를 둔 형태로 읽는다. tar는 release 파일의 folder에서 돌고 그 파일을 folder에 대한 상대 이름으로 받으며, GNU tar와 Windows의 tar가 모두 그것을 읽는다. test는 Windows의 make가 CRLF로 찍는 줄과 make가 `/`로 쓰는 folder를 읽는다. Red: Windows에서 31개 test 중 15개가 실패했다. validation이 모든 항목 변경을 maintainer의 경로로 거부했고, tar가 `C:`를 host로 읽었으며, `make -n`이 CRLF를 찍었다. Green: Windows에서 37개 test가 통과한다. 남은 것: CI의 Linux test 실행.
 - [o] G207 — P0, sidecar-vt S332 다음: registry는 `darwin-arm64`, `linux-x64`, `windows-x64` release를 가진 sidecar vt-alacritty 0.0.57을 올린다. 0.0.57은 Windows에서 program의 마지막 출력 전부를 끝 전에 session에 넘기고(S332-1), 권한이 높은 관리자가 만든 private folder의 owner를 user로 만든다(S332-6). 결과: 인덱스 빌드가 세 platform과 함께 그 버전을 나열한다.
 - [o] G206 — P0, sidecar-alacritty S267 다음: registry는 `darwin-arm64`, `linux-x64`, `windows-x64` release를 가진 sidecar alacritty 0.0.14를 올린다. 0.0.14는 Windows x86_64 build를 가진 첫 release다(S266). 결과: 인덱스 빌드가 세 platform과 함께 그 버전을 나열한다.
 - [o] G205 — P0, plugin-terminal P282 다음: registry는 terminal 0.0.68을 올린다. 이 버전은 open 요청의 `browser`를 받고 실행 중인 세션에서 영역이 숨은 page의 open에 답하는 첫 release인 VT sidecar `^0.0.55`(P281)와 core `^0.0.63`을 요구한다. 결과: 인덱스 빌드가 그 버전을 나열한다.

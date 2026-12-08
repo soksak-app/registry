@@ -7,7 +7,7 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { pathToFileURL } from "node:url";
 
@@ -24,7 +24,8 @@ function files(dir, at = dir) {
   return readdirSync(at).flatMap((name) => {
     if (SKIPPED.has(name)) return [];
     const path = join(at, name);
-    return statSync(path).isDirectory() ? files(dir, path) : [relative(dir, path)];
+    // The path of a repository file separates its folders with `/` on every system, as ENTRY reads it.
+    return statSync(path).isDirectory() ? files(dir, path) : [relative(dir, path).split(sep).join("/")];
   });
 }
 

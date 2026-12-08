@@ -14,13 +14,15 @@ export async function fetchBytes(url) {
   return Buffer.from(await response.arrayBuffer());
 }
 
+// tar runs in the folder of the release file and names that file relative to the folder: GNU tar reads a Windows path such as
+// `C:\a` as a host and a folder, and the tar of Windows takes the same relative names.
 /** plugin.json of a plugin release, the pnpm pack file of the plugin: a gzip tar with plugin.json under package/. */
 export function releaseManifest(bytes) {
   const folder = mkdtempSync(join(tmpdir(), "soksak-registry-plugin-manifest-"));
   try {
     const path = join(folder, "plugin.tgz");
     writeFileSync(path, bytes);
-    return JSON.parse(execFileSync("tar", ["-xzOf", path, "package/plugin.json"], { encoding: "utf8" }));
+    return JSON.parse(execFileSync("tar", ["-xzOf", "plugin.tgz", "package/plugin.json"], { cwd: folder, encoding: "utf8" }));
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
@@ -45,6 +47,6 @@ export async function verifiedRelease(version, out, fetchRelease = fetchBytes) {
   const folder = join(out, digest);
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, "plugin.tgz"), bytes);
-  execFileSync("tar", ["-xzf", join(folder, "plugin.tgz"), "-C", folder]);
+  execFileSync("tar", ["-xzf", "plugin.tgz"], { cwd: folder });
   return join(folder, "package");
 }

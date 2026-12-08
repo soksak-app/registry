@@ -86,7 +86,8 @@ export function releaseSdkLoader(releases, out, fetchRelease = fetchBytes) {
     const folder = join(out, `v${version}`);
     mkdirSync(folder, { recursive: true });
     writeFileSync(join(folder, "plugin-api.tgz"), bytes);
-    execFileSync("tar", ["-xzf", join(folder, "plugin-api.tgz"), "-C", folder]);
+    // tar names the release file relative to its folder, as releaseManifest of plugin-release.mjs says.
+    execFileSync("tar", ["-xzf", "plugin-api.tgz"], { cwd: folder });
     const api = join(folder, "package");
     const manifest = JSON.parse(readFileSync(join(api, "package.json"), "utf8"));
     const sdk = await import(pathToFileURL(join(api, manifest.exports["."])).href);

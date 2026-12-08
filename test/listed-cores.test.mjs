@@ -19,7 +19,7 @@ function release(manifest, view = "", files = {}) {
     writeFileSync(join(folder, "package", "ui", "view.js"), view);
     for (const [name, text] of Object.entries(files)) writeFileSync(join(folder, "package", name), text);
     const members = ["package/plugin.json", "package/ui/view.js", ...Object.keys(files).map((name) => `package/${name}`)];
-    execFileSync("tar", ["-czf", join(folder, "plugin.tgz"), "-C", folder, ...members]);
+    execFileSync("tar", ["-czf", "plugin.tgz", ...members], { cwd: folder });
     return readFileSync(join(folder, "plugin.tgz"));
   } finally {
     rmSync(folder, { recursive: true, force: true });
@@ -113,7 +113,7 @@ test("the SDK of a listed core is the plugin API release file of that core relea
   writeFileSync(join(root, "package", "package.json"), JSON.stringify({ name: "@soksak/plugin-api", version: "0.0.26", type: "module", exports: { ".": "./index.js" } }));
   writeFileSync(join(root, "package", "index.js"), "export const rangeContains = () => true;\n");
   mkdirSync(join(root, "v0.0.26"));
-  execFileSync("tar", ["-czf", join(root, "v0.0.26", "soksak-plugin-api-0.0.26.tgz"), "-C", root, "package"]);
+  execFileSync("tar", ["-czf", "v0.0.26/soksak-plugin-api-0.0.26.tgz", "package"], { cwd: root });
   const load = releaseSdkLoader(pathToFileURL(root).href, join(root, "out"));
   const sdk = await load("0.0.26");
   assert.equal(sdk.version, "0.0.26");

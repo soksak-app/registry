@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -45,7 +45,7 @@ test("no git hook runs at a push (G197)", () => {
 // make test does not run it.
 test("make check-environment runs the published window-check run on the index that make build writes, outside make test", () => {
   assert.deepEqual(recipe("check-environment").trim().split("\n").slice(-1),
-    [`pnpm exec sok-test-app --index "${root}/index.json" environment/cohort-upgrade.test.mjs`]);
+    [`pnpm exec sok-test-app --index "${root.split(sep).join("/")}/index.json" environment/cohort-upgrade.test.mjs`]);
   assert.doesNotMatch(recipe("check-environment"), /soksak-test-app/, "the bin of @soksak/window-check is sok-test-app");
   assert.doesNotMatch(recipe("test"), /environment|sok-test-app/);
 });

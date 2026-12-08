@@ -74,7 +74,7 @@ function pluginRelease(t, manifest) {
   const manifestPath = join(root, "package", "plugin.json");
   const archivePath = join(root, "probe-0.1.0.tgz");
   writeFileSync(manifestPath, JSON.stringify(manifest));
-  execFileSync("tar", ["-czf", archivePath, "-C", root, "package/plugin.json"]);
+  execFileSync("tar", ["-czf", "probe-0.1.0.tgz", "package/plugin.json"], { cwd: root });
   const bytes = readFileSync(archivePath);
   return { bytes, sha256: createHash("sha256").update(bytes).digest("hex") };
 }

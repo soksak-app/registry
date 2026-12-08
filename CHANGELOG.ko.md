@@ -2,6 +2,7 @@
 
 ## 미출시
 
+- G208: registry의 test와 검사가 Windows에서 통과한다. validation은 바뀐 경로를 `/`로 읽고, tar는 release 파일을 상대 이름으로 받으며, 모든 checkout은 LF 줄 끝을 가진다.
 - G207: registry는 `windows-x64` release를 가진 sidecar vt-alacritty 0.0.57을 올린다.
 - G206: registry는 `windows-x64` release를 가진 sidecar alacritty 0.0.14를 올린다.
 - G205: registry는 terminal 0.0.68을 올린다.
