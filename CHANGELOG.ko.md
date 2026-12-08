@@ -2,7 +2,7 @@
 
 ## 미출시
 
-- G210: `make check-environment`가 POSIX shell이 없는 Windows에서 실행된다. index 검사는 node script `scripts/check-environment.mjs`다.
+- G210: `make check-environment`가 POSIX shell이 없는 Windows에서 실행된다. index 검사는 node script `scripts/check-environment.mjs`이고, Makefile의 모든 recipe는 shell 문법 없이 node, pnpm, git, sok를 실행한다(`scripts/make-steps.mjs`).
 - G208: registry의 test와 검사가 Windows에서 통과한다. validation은 바뀐 경로를 `/`로 읽고, tar는 release 파일을 상대 이름으로 받으며, 모든 checkout은 LF 줄 끝을 가진다.
 - G207: registry는 `windows-x64` release를 가진 sidecar vt-alacritty 0.0.57을 올린다.
 - G206: registry는 `windows-x64` release를 가진 sidecar alacritty 0.0.14를 올린다.
