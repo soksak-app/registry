@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G209: The registry lists soksak-plugin-agents-clubhouse 0.0.36.
 - G208: The tests and the checks of the registry pass on Windows: the validation reads changed paths with `/`, tar takes release files by relative name, and every checkout holds LF line ends.
 - G207: The registry lists the sidecar vt-alacritty 0.0.57 with its `windows-x64` release.
 - G206: The registry lists the sidecar alacritty 0.0.14 with its `windows-x64` release.
