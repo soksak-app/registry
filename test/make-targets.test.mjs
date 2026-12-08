@@ -3,7 +3,7 @@
 // a push (G197, core docs/spec/installation.md#release-checks).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import test from "node:test";
@@ -58,6 +58,41 @@ test("make check-environment runs only node and pnpm, so it runs without a POSIX
     "node scripts/check-environment.mjs index.json",
     `pnpm exec sok-test-app --index "${root.split(sep).join("/")}/index.json" environment/cohort-upgrade.test.mjs`,
   ]);
+});
+
+// The same holds for every recipe of the Makefile: each line runs a program that the development of the registry assumes (node,
+// pnpm, git or the sok of SOK), with no shell syntax, so the command interpreter of Windows runs it as a POSIX shell does (G210).
+test("every recipe line of the Makefile runs node, pnpm, git or $(SOK) without shell syntax (G210)", () => {
+  const lines = readFileSync(join(root, "Makefile"), "utf8").split(/\r?\n/).filter((line) => line.startsWith("\t"))
+    .map((line) => line.slice(1).replace(/^@/, ""));
+  assert.ok(lines.length > 0, "the Makefile has no recipe line");
+  const foreign = lines.filter((line) => !/^(node|pnpm|git|\$\(SOK\)) /.test(line) || /\|\||&&|[{};<>|]/.test(line));
+  assert.deepEqual(foreign, []);
+});
+
+// make-steps.mjs runs the steps of the Makefile that a POSIX shell gave before G210: a required variable and the stamp of a folder.
+function makeStep(...args) {
+  return spawnSync(process.execPath, [join(root, "scripts", "make-steps.mjs"), ...args], { cwd: root, encoding: "utf8" });
+}
+
+test("scripts/make-steps.mjs refuses an empty required variable with its target and stamps a folder with the time now (G210)", () => {
+  const empty = makeStep("require", "check-development-manifest", "INDEX", "", "registry index");
+  assert.equal(empty.status, 2, empty.stderr);
+  assert.equal(empty.stderr, "check-development-manifest needs INDEX=<registry index>\n");
+  const given = makeStep("require", "check-development-manifest", "INDEX", "index.json", "registry index");
+  assert.equal(given.status, 0, given.stderr);
+  const folder = mkdtempSync(join(tmpdir(), "make-steps-"));
+  try {
+    utimesSync(folder, 0, 0);
+    const stamped = makeStep("touch", folder);
+    assert.equal(stamped.status, 0, stamped.stderr);
+    assert.ok(statSync(folder).mtimeMs > 0, "the folder kept the time 0");
+    const unknown = makeStep("remove", folder);
+    assert.equal(unknown.status, 2);
+    assert.equal(unknown.stderr, "usage: node scripts/make-steps.mjs require <target> <name> <value> <meaning> | touch <path>\n");
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 
 // The first step of make check-environment: it ends with status 2 and names the step that writes the index when the index is missing.

@@ -13,12 +13,12 @@ build:
 # Checks releases against the development SDK pinned in package.json. This is
 # separate from the public registry build and publication checks.
 check-development-manifest: node_modules
-	@test -n "$(INDEX)" || { echo "check-development-manifest needs INDEX=<registry index>" >&2; exit 2; }
+	node scripts/make-steps.mjs require check-development-manifest INDEX "$(INDEX)" "registry index"
 	node scripts/check-plugin-manifests.mjs --index "$(INDEX)"
 
 node_modules: package.json
 	pnpm install
-	touch node_modules
+	node scripts/make-steps.mjs touch node_modules
 
 # The tests of the scripts and the document check (sok-check docs of the kit).
 test: node_modules
