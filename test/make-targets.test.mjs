@@ -3,7 +3,8 @@
 // a push (G197, core docs/spec/installation.md#release-checks).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -13,11 +14,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Prints the recipe of a target without running it; the recipe lines name every command the target runs.
 // MAKEFLAGS and RANGE may come from an outer make, so they are removed.
 // A make run inside another make prints its directory, so the recipe is printed without it.
-function recipe(target) {
+function recipe(target, options = []) {
   const env = { ...process.env };
   delete env.MAKEFLAGS;
   delete env.RANGE;
-  const result = spawnSync("make", ["-n", "--no-print-directory", target], { cwd: root, encoding: "utf8", env });
+  const result = spawnSync("make", ["-n", "--no-print-directory", ...options, target], { cwd: root, encoding: "utf8", env });
   assert.equal(result.status, 0, `make -n ${target} failed: ${result.stderr}`);
   return result.stdout;
 }
@@ -48,6 +49,36 @@ test("make check-environment runs the published window-check run on the index th
     [`pnpm exec sok-test-app --index "${root.split(sep).join("/")}/index.json" environment/cohort-upgrade.test.mjs`]);
   assert.doesNotMatch(recipe("check-environment"), /soksak-test-app/, "the bin of @soksak/window-check is sok-test-app");
   assert.doesNotMatch(recipe("test"), /environment|sok-test-app/);
+});
+
+// A Windows without a POSIX shell runs the recipes with the command interpreter, which has no test and no { } group, so the
+// recipe of check-environment runs only node and pnpm (G210). -o node_modules prints the recipe without that of its prerequisite.
+test("make check-environment runs only node and pnpm, so it runs without a POSIX shell (G210)", () => {
+  assert.deepEqual(recipe("check-environment", ["-o", "node_modules"]).trim().split(/\r?\n/), [
+    "node scripts/check-environment.mjs index.json",
+    `pnpm exec sok-test-app --index "${root.split(sep).join("/")}/index.json" environment/cohort-upgrade.test.mjs`,
+  ]);
+});
+
+// The first step of make check-environment: it ends with status 2 and names the step that writes the index when the index is missing.
+function checkEnvironment(index) {
+  return spawnSync(process.execPath, [join(root, "scripts", "check-environment.mjs"), index], { cwd: root, encoding: "utf8" });
+}
+
+test("scripts/check-environment.mjs refuses a missing index with the make build that writes it and passes an index file (G210)", () => {
+  const folder = mkdtempSync(join(tmpdir(), "check-environment-"));
+  try {
+    const index = join(folder, "index.json");
+    const missing = checkEnvironment(index);
+    assert.equal(missing.status, 2, missing.stderr);
+    assert.equal(missing.stderr, "check-environment needs the index.json that make build writes\n");
+    writeFileSync(index, "{}");
+    const present = checkEnvironment(index);
+    assert.equal(present.status, 0, present.stderr);
+    assert.equal(present.stderr, "");
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 
 // A publish builds the index with the published index as --previous, so a release that the published index lists is
