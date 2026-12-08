@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- G210: `make check-environment` runs on a Windows without a POSIX shell: its index check is the node script `scripts/check-environment.mjs`.
 - G209: The registry lists soksak-plugin-agents-clubhouse 0.0.36.
 - G208: The tests and the checks of the registry pass on Windows: the validation reads changed paths with `/`, tar takes release files by relative name, and every checkout holds LF line ends.
 - G207: The registry lists the sidecar vt-alacritty 0.0.57 with its `windows-x64` release.
